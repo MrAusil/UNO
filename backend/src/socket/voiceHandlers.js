@@ -1,61 +1,80 @@
 const logger = require('../utils/logger');
 
 const setupVoiceHandlers = (io, socket) => {
-    const { playerId, username } = socket.user;
+    const getUser = () => socket.user || socket.data.user || {};
 
-    socket.on('join_voice', ({ roomCode }, callback) => {
+    socket.on('join_voice', (payload, callback) => {
         try {
-            const resolvedRoomCode = roomCode || socket.roomCode;
+            if (typeof payload === 'function') {
+                callback = payload;
+                payload = {};
+            }
+            const { roomCode } = payload || {};
+            const resolvedRoomCode = (roomCode || socket.roomCode || '').trim().toUpperCase();
             if (!resolvedRoomCode) {
-                if (callback) callback({ success: false, error: 'Room code is required' });
+                if (typeof callback === 'function') callback({ success: false, error: 'Room code is required' });
                 return;
             }
 
-            // Join a specific WebRTC signaling room for voice
+            const { playerId, username } = getUser();
             const voiceRoom = `${resolvedRoomCode}_voice`;
             socket.join(voiceRoom);
-            
+            socket.voiceRoom = voiceRoom;
+
             logger.info(`Player ${username} (${playerId}) joined voice in room ${resolvedRoomCode}`);
 
-            // Notify others in the voice room
             socket.to(voiceRoom).emit('voice_user_joined', {
                 playerId,
                 socketId: socket.id
             });
 
-            if (callback) callback({ success: true });
+            if (typeof callback === 'function') callback({ success: true });
         } catch (error) {
             logger.error(`Error joining voice: ${error.message}`);
-            if (callback) callback({ success: false, error: error.message });
+            if (typeof callback === 'function') callback({ success: false, error: error.message });
         }
     });
 
-    socket.on('leave_voice', ({ roomCode }, callback) => {
+    socket.on('leave_voice', (payload, callback) => {
         try {
-            const resolvedRoomCode = roomCode || socket.roomCode;
-            if (!resolvedRoomCode) return;
+            if (typeof payload === 'function') {
+                callback = payload;
+                payload = {};
+            }
+            const { roomCode } = payload || {};
+            const resolvedRoomCode = (roomCode || socket.roomCode || '').trim().toUpperCase();
+            const voiceRoom = resolvedRoomCode ? `${resolvedRoomCode}_voice` : socket.voiceRoom;
+            if (!voiceRoom) {
+                if (typeof callback === 'function') callback({ success: true });
+                return;
+            }
 
-            const voiceRoom = `${resolvedRoomCode}_voice`;
+            const { playerId, username } = getUser();
             socket.leave(voiceRoom);
+            if (socket.voiceRoom === voiceRoom) {
+                socket.voiceRoom = null;
+            }
 
-            logger.info(`Player ${username} (${playerId}) left voice in room ${resolvedRoomCode}`);
+            logger.info(`Player ${username} (${playerId}) left voice in room ${resolvedRoomCode || voiceRoom}`);
 
             socket.to(voiceRoom).emit('voice_user_left', {
                 playerId,
                 socketId: socket.id
             });
 
-            if (callback) callback({ success: true });
+            if (typeof callback === 'function') callback({ success: true });
         } catch (error) {
             logger.error(`Error leaving voice: ${error.message}`);
-            if (callback) callback({ success: false, error: error.message });
+            if (typeof callback === 'function') callback({ success: false, error: error.message });
         }
     });
 
-    socket.on('webrtc_offer', ({ targetSocketId, offer, roomCode }) => {
-        const resolvedRoomCode = roomCode || socket.roomCode;
-        if (!resolvedRoomCode) return;
+    socket.on('webrtc_offer', (payload) => {
+        const { targetSocketId, offer, roomCode } = payload || {};
+        const resolvedRoomCode = (roomCode || socket.roomCode || '').trim().toUpperCase();
+        if (!resolvedRoomCode || !targetSocketId || !offer) return;
 
+        const { playerId } = getUser();
         io.to(targetSocketId).emit('webrtc_offer', {
             senderId: playerId,
             senderSocketId: socket.id,
@@ -63,10 +82,12 @@ const setupVoiceHandlers = (io, socket) => {
         });
     });
 
-    socket.on('webrtc_answer', ({ targetSocketId, answer, roomCode }) => {
-        const resolvedRoomCode = roomCode || socket.roomCode;
-        if (!resolvedRoomCode) return;
+    socket.on('webrtc_answer', (payload) => {
+        const { targetSocketId, answer, roomCode } = payload || {};
+        const resolvedRoomCode = (roomCode || socket.roomCode || '').trim().toUpperCase();
+        if (!resolvedRoomCode || !targetSocketId || !answer) return;
 
+        const { playerId } = getUser();
         io.to(targetSocketId).emit('webrtc_answer', {
             senderId: playerId,
             senderSocketId: socket.id,
@@ -74,10 +95,12 @@ const setupVoiceHandlers = (io, socket) => {
         });
     });
 
-    socket.on('webrtc_ice_candidate', ({ targetSocketId, candidate, roomCode }) => {
-        const resolvedRoomCode = roomCode || socket.roomCode;
-        if (!resolvedRoomCode) return;
+    socket.on('webrtc_ice_candidate', (payload) => {
+        const { targetSocketId, candidate, roomCode } = payload || {};
+        const resolvedRoomCode = (roomCode || socket.roomCode || '').trim().toUpperCase();
+        if (!resolvedRoomCode || !targetSocketId || !candidate) return;
 
+        const { playerId } = getUser();
         io.to(targetSocketId).emit('webrtc_ice_candidate', {
             senderId: playerId,
             senderSocketId: socket.id,
@@ -85,14 +108,14 @@ const setupVoiceHandlers = (io, socket) => {
         });
     });
 
-    // Handle disconnect specifically to leave voice properly
     socket.on('disconnect', () => {
-        if (socket.roomCode) {
-            const voiceRoom = `${socket.roomCode}_voice`;
-            socket.to(voiceRoom).emit('voice_user_left', {
+        if (socket.voiceRoom) {
+            const { playerId } = getUser();
+            socket.to(socket.voiceRoom).emit('voice_user_left', {
                 playerId,
                 socketId: socket.id
             });
+            socket.voiceRoom = null;
         }
     });
 };
