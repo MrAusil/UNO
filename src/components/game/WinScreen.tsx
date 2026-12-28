@@ -1,10 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Trophy, RotateCcw, Home } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { RotateCcw, Home } from 'lucide-react';
 import { useGameState } from '@/hooks/useGameState';
 import { useGameStore } from '@/store/gameStore';
 import { useRoom } from '@/hooks/useRoom';
@@ -14,9 +13,10 @@ import { winScreenVariants, backdropVariants } from '@/utils/animationUtils';
 
 export function WinScreen() {
   const { gameState, localPlayer } = useGameState();
-  const { showWinScreen, resetGame } = useGameStore();
+  const { showWinScreen, setShowWinScreen } = useGameStore();
   const { leaveRoom, startGame } = useRoom();
-  const router = useRouter();
+  const [restarting, setRestarting] = useState(false);
+  const [restartError, setRestartError] = useState<string | null>(null);
 
   const winner = gameState.winner;
   const isWinner = winner?.id === localPlayer?.id;
@@ -132,6 +132,10 @@ export function WinScreen() {
           </div>
         )}
 
+        {restartError && (
+          <p className="text-red-400 text-xs font-body mb-3">{restartError}</p>
+        )}
+
         {/* Actions */}
         <div className="flex gap-3">
           <Button
@@ -147,10 +151,18 @@ export function WinScreen() {
             <Button
               variant="primary"
               size="md"
+              loading={restarting}
               icon={<RotateCcw size={16} />}
               onClick={async () => {
-                resetGame();
-                await startGame();
+                setRestarting(true);
+                setRestartError(null);
+                const result = await startGame();
+                setRestarting(false);
+                if (result.success) {
+                  setShowWinScreen(false);
+                } else {
+                  setRestartError(result.error || 'Could not start next round');
+                }
               }}
               fullWidth
             >

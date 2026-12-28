@@ -43,6 +43,16 @@ export function CardBack({
         onClick && 'hover:scale-105 transition-transform'
       )}
       onClick={onClick}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
       role={onClick ? 'button' : 'img'}
       aria-label={label}
       tabIndex={onClick ? 0 : -1}

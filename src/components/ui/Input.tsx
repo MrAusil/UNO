@@ -30,7 +30,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             className={clsx(
               'w-full rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30',
               'px-4 py-3 text-sm font-body',
-              'focus:outline-none focus:border-white/30 focus:bg-white/8',
+              'focus:outline-none focus:border-white/30 focus:bg-white/[0.08]',
               'transition-all duration-200',
               icon && 'pl-10',
               error && 'border-red-500/50 focus:border-red-400',

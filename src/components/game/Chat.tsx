@@ -90,7 +90,7 @@ interface ChatProps {
 }
 
 export function Chat({ compact = false }: ChatProps) {
-  const { chatMessages, isChatOpen, unreadCount, toggleChat, clearUnread } = useGameStore();
+  const { chatMessages, isChatOpen, unreadCount, toggleChat, clearUnread, room } = useGameStore();
   const { localPlayer } = usePlayerStore();
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -112,9 +112,9 @@ export function Chat({ compact = false }: ChatProps) {
     if (!trimmed) return;
 
     const socket = getSocket();
-    socket.emit('send_chat', { message: trimmed });
+    socket.emit('send_chat', { roomCode: room?.code, message: trimmed });
     setInput('');
-  }, [input]);
+  }, [input, room?.code]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -189,7 +189,7 @@ export function Chat({ compact = false }: ChatProps) {
             initial={{ opacity: 0, x: 20, scale: 0.95 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 20, scale: 0.95 }}
-            className="absolute bottom-16 right-0 w-72 h-80 bg-black/80 backdrop-blur-md border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl z-30"
+            className="absolute top-12 right-0 w-72 h-80 bg-black/90 backdrop-blur-md border border-white/10 rounded-2xl flex flex-col overflow-hidden shadow-2xl z-30"
           >
             <div className="flex items-center justify-between px-3 py-2 border-b border-white/10">
               <span className="text-sm font-body font-semibold text-white/70">Chat</span>

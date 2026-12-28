@@ -3,25 +3,26 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { getSocket } from '@/lib/socket';
 import { useGameState } from '@/hooks/useGameState';
-import { useGameStore } from '@/store/gameStore';
-import { usePlayerStore } from '@/store/playerStore';
 import { getColorHex } from '@/utils/cardUtils';
 import { Card } from '@/components/cards/Card';
 import { CardBack } from '@/components/cards/CardBack';
 
+function getDeterministicRotation(id: string): number {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = id.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return (Math.abs(hash) % 11) - 5;
+}
+
 export function GameTable() {
   const { gameState, isMyTurn, topCard } = useGameState();
-  const { addCards } = usePlayerStore();
 
   const handleDrawCard = () => {
     if (!isMyTurn) return;
 
     const socket = getSocket();
-    socket.emit('draw_card', undefined, (response: { success: boolean; cards?: import('@/types/game').Card[] }) => {
-      if (response.success && response.cards) {
-        addCards(response.cards);
-      }
-    });
+    socket.emit('draw_card', gameState.gameId ? { roomCode: gameState.gameId } : undefined, () => {});
   };
 
   const currentColorHex = gameState.currentColor
@@ -116,7 +117,7 @@ export function GameTable() {
                 <motion.div
                   key={topCard.id}
                   initial={{ scale: 0, rotate: -20, y: -30 }}
-                  animate={{ scale: 1, rotate: Math.random() * 10 - 5, y: 0 }}
+                  animate={{ scale: 1, rotate: getDeterministicRotation(topCard.id), y: 0 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                 >
                   <Card

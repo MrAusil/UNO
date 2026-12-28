@@ -9,16 +9,17 @@ import type { CardColor } from '@/types/game';
 import { COLORS, COLOR_HEX, COLOR_LABEL } from '@/lib/constants';
 
 export function ColorPickerModal() {
-  const { showColorPicker, pendingWildCardId, setShowColorPicker } = useGameStore();
+  const { showColorPicker, pendingWildCardId, setShowColorPicker, room } = useGameStore();
   const { removeCard } = usePlayerStore();
 
   const handleColorSelect = (color: CardColor) => {
     const socket = getSocket();
+    const roomCode = room?.code;
 
     if (pendingWildCardId) {
       socket.emit(
         'play_card',
-        { cardId: pendingWildCardId, chosenColor: color },
+        { roomCode, cardId: pendingWildCardId, chosenColor: color },
         (response) => {
           if (response.success) {
             removeCard(pendingWildCardId);
@@ -26,7 +27,7 @@ export function ColorPickerModal() {
         }
       );
     } else {
-      socket.emit('choose_color', { color });
+      socket.emit('choose_color', { color, roomCode });
     }
 
     setShowColorPicker(false);

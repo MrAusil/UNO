@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useGameStore } from '@/store/gameStore';
 import { usePlayerStore } from '@/store/playerStore';
 import { useSocketStore } from '@/store/socketStore';
-import { connectSocket, getSocket } from '@/lib/socket';
+import { getSocket } from '@/lib/socket';
 import { normalizeRoomState } from '@/lib/normalizers';
+import { PLAYER_AVATAR_KEY, PLAYER_NAME_KEY } from '@/lib/constants';
 import { useSocket } from '@/hooks/useSocket';
 import { useVoiceChat } from '@/hooks/useVoiceChat';
 import { Lobby } from '@/components/lobby/Lobby';
@@ -22,72 +23,76 @@ export default function RoomPage() {
   const router = useRouter();
   const roomCode = params.roomCode?.toUpperCase();
 
-  // Initialize socket
   useSocket();
-
-  // Initialize WebRTC voice chat
   useVoiceChat();
 
   const { room, gameState } = useGameStore();
-  const { localPlayer } = usePlayerStore();
   const { isConnected, error: socketError } = useSocketStore();
 
   const [pageState, setPageState] = useState<PageState>('loading');
   const [joinError, setJoinError] = useState<string | null>(null);
+  const hadRoomRef = useRef(false);
 
-  // Auto-join room if we have a room code but no room yet
+  // Auto-join room if we have a roomCode that doesn't match the current room
   useEffect(() => {
-    if (!isConnected) return;
+    if (!isConnected || !roomCode) return;
+
     if (room?.code === roomCode) {
-      setPageState(gameState.status === 'playing' ? 'game' : 'lobby');
+      hadRoomRef.current = true;
+      setPageState(gameState.status === 'playing' || gameState.status === 'finished' ? 'game' : 'lobby');
       return;
     }
 
-    // If not in room, try auto-join with stored player info
-    if (roomCode && !room) {
-      const storedName = localStorage.getItem('uno_player_name') || 'Player';
-      const storedAvatar = localStorage.getItem('uno_player_avatar') || AVATARS[0];
-
+    if (room && room.code !== roomCode) {
       const socket = getSocket();
-      socket.emit(
-        'join_room',
-        { roomCode, playerName: storedName, avatar: storedAvatar },
-        (response) => {
-          if (response.success && response.room) {
-            const normalized = normalizeRoomState(response.room as never);
-            const localPlayer = normalized.players.find((player) => player.id === response.playerId);
-            useGameStore.getState().setRoom(normalized.room);
-            useGameStore.getState().setGameState(normalized.gameState);
-            if (localPlayer) {
-              usePlayerStore.getState().setLocalPlayer(localPlayer);
-              usePlayerStore.getState().setHand(localPlayer.hand || []);
-            }
-            setPageState('lobby');
-          } else {
-            setJoinError(response.error || 'Could not join this room');
-            setPageState('error');
+      socket.emit('leave_room', { roomCode: room.code });
+      useGameStore.getState().resetAll();
+      usePlayerStore.getState().clearHand();
+      hadRoomRef.current = false;
+      return;
+    }
+
+    // If the player was previously in the room and was removed (e.g. kicked)
+    if (hadRoomRef.current && !room) {
+      setJoinError(socketError || 'You were removed from this room.');
+      setPageState('error');
+      return;
+    }
+
+    const storedName = localStorage.getItem(PLAYER_NAME_KEY) || 'Player';
+    const storedAvatar = localStorage.getItem(PLAYER_AVATAR_KEY) || AVATARS[0];
+
+    const socket = getSocket();
+    socket.emit(
+      'join_room',
+      { roomCode, playerName: storedName, avatar: storedAvatar },
+      (response) => {
+        if (response.success && response.room) {
+          const normalized = normalizeRoomState(response.room as never);
+          const localPlayer = normalized.players.find((player) => player.id === response.playerId);
+          useGameStore.getState().setRoom(normalized.room);
+          useGameStore.getState().setGameState(normalized.gameState);
+          if (localPlayer) {
+            usePlayerStore.getState().setLocalPlayer(localPlayer);
+            usePlayerStore.getState().setHand(localPlayer.hand || []);
           }
+          hadRoomRef.current = true;
+          setPageState(
+            normalized.gameState.status === 'playing' || normalized.gameState.status === 'finished'
+              ? 'game'
+              : 'lobby'
+          );
+        } else {
+          setJoinError(response.error || 'Could not join this room');
+          setPageState('error');
         }
-      );
-    }
-  }, [isConnected, roomCode, room, gameState.status]);
+      }
+    );
+  }, [isConnected, roomCode, room, gameState.status, socketError]);
 
-  // Update page state when game status changes
-  useEffect(() => {
-    if (!room) return;
-    if (gameState.status === 'playing') {
-      setPageState('game');
-    } else if (gameState.status === 'waiting') {
-      setPageState('lobby');
-    }
-  }, [gameState.status, room]);
-
-  // Handle socket connection established with existing room
-  useEffect(() => {
-    if (room) {
-      setPageState(gameState.status === 'playing' ? 'game' : 'lobby');
-    }
-  }, [room, gameState.status]);
+  if (socketError && !isConnected && pageState !== 'error') {
+    return <ConnectionError message={socketError} />;
+  }
 
   if (pageState === 'loading') {
     return (
@@ -111,7 +116,7 @@ export default function RoomPage() {
       <div className="min-h-screen bg-uno-dark flex items-center justify-center p-4">
         <div className="text-center max-w-sm">
           <div className="text-5xl mb-4">🎴</div>
-          <h2 className="font-display text-2xl text-white mb-2">Room Not Found</h2>
+          <h2 className="font-display text-2xl text-white mb-2">Room Unavailable</h2>
           <p className="text-white/40 text-sm font-body mb-6">
             {joinError || `Room "${roomCode}" doesn't exist or is full.`}
           </p>
@@ -124,10 +129,6 @@ export default function RoomPage() {
         </div>
       </div>
     );
-  }
-
-  if (socketError && !isConnected) {
-    return <ConnectionError message={socketError} />;
   }
 
   if (pageState === 'game') {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getSocket } from '@/lib/socket';
 import { useGameState } from '@/hooks/useGameState';
@@ -14,33 +14,60 @@ export function PlayerHand() {
   const { hand, isMyTurn, playableCardIds, gameState } = useGameState();
   const { setShowColorPicker } = useGameStore();
   const { removeCard } = usePlayerStore();
-  const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
   const [playingCardId, setPlayingCardId] = useState<string | null>(null);
+  const ackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setPlayingCardId(null);
+    if (ackTimerRef.current) {
+      clearTimeout(ackTimerRef.current);
+      ackTimerRef.current = null;
+    }
+  }, [hand.length, isMyTurn]);
+
+  useEffect(() => {
+    return () => {
+      if (ackTimerRef.current) clearTimeout(ackTimerRef.current);
+    };
+  }, []);
 
   const sortedHand = sortHand(hand);
 
   const handleCardClick = useCallback(
     async (card: CardType) => {
       if (!isMyTurn || !playableCardIds.includes(card.id)) return;
-      if (playingCardId) return; // Already playing
+      if (playingCardId) return;
 
       if (isWildCard(card)) {
-        setSelectedCardId(card.id);
         setShowColorPicker(true, card.id);
         return;
       }
 
-      setPlayingCardId(card.id);
-
       const socket = getSocket();
-      socket.emit('play_card', { cardId: card.id }, (response) => {
-        if (response.success) {
-          removeCard(card.id);
-        }
+      if (!socket.connected) return;
+
+      setPlayingCardId(card.id);
+      if (ackTimerRef.current) clearTimeout(ackTimerRef.current);
+      ackTimerRef.current = setTimeout(() => {
         setPlayingCardId(null);
-      });
+      }, 4000);
+
+      socket.emit(
+        'play_card',
+        { roomCode: gameState.gameId || undefined, cardId: card.id },
+        (response) => {
+          if (ackTimerRef.current) {
+            clearTimeout(ackTimerRef.current);
+            ackTimerRef.current = null;
+          }
+          if (response.success) {
+            removeCard(card.id);
+          }
+          setPlayingCardId(null);
+        }
+      );
     },
-    [isMyTurn, playableCardIds, playingCardId, setShowColorPicker, removeCard]
+    [isMyTurn, playableCardIds, playingCardId, gameState.gameId, setShowColorPicker, removeCard]
   );
 
   if (hand.length === 0 && gameState.status === 'playing') return null;
@@ -80,7 +107,7 @@ export function PlayerHand() {
                 animate={{
                   scale: isPlaying ? 0 : 1,
                   y: isPlaying ? -60 : 0,
-                  rotate: isPlaying ? 0 : 0,
+                  rotate: 0,
                   opacity: isPlaying ? 0 : 1,
                 }}
                 exit={{ scale: 0, y: -60, opacity: 0 }}

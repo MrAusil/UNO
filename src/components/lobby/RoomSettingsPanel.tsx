@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRoom } from '@/hooks/useRoom';
 import type { RoomSettings } from '@/types/room';
 import { Button } from '@/components/ui/Button';
@@ -14,13 +14,31 @@ export function RoomSettingsPanel({ settings }: RoomSettingsPanelProps) {
   const [local, setLocal] = useState<RoomSettings>(settings);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setLocal(settings);
+  }, [settings]);
 
   const handleSave = async () => {
     setSaving(true);
-    await updateSettings(local);
+    setError(null);
+    const normalized: RoomSettings = {
+      ...local,
+      maxPlayers: Math.max(2, Math.min(8, local.maxPlayers || 8)),
+      turnTimer: Math.max(10, Math.min(90, local.turnTimer || 30)),
+      maxRounds: Math.max(1, Math.min(10, local.maxRounds || 1)),
+    };
+    setLocal(normalized);
+
+    const result = await updateSettings(normalized);
     setSaving(false);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+    if (result.success) {
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2000);
+    } else {
+      setError(result.error || 'Failed to save settings');
+    }
   };
 
   const field = (
@@ -40,9 +58,20 @@ export function RoomSettingsPanel({ settings }: RoomSettingsPanelProps) {
           value={local[key] as number}
           min={min}
           max={max}
-          onChange={(e) =>
-            setLocal((prev: RoomSettings) => ({ ...prev, [key]: parseInt(e.target.value) || 0 }))
-          }
+          onChange={(e) => {
+            const parsed = parseInt(e.target.value, 10);
+            const fallback = typeof min === 'number' ? min : 0;
+            const value = Number.isNaN(parsed) ? fallback : parsed;
+            setLocal((prev: RoomSettings) => ({ ...prev, [key]: value }));
+          }}
+          onBlur={() => {
+            setLocal((prev: RoomSettings) => {
+              let val = prev[key] as number;
+              if (typeof min === 'number') val = Math.max(min, val);
+              if (typeof max === 'number') val = Math.min(max, val);
+              return { ...prev, [key]: val };
+            });
+          }}
           className="w-20 bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-sm text-white text-right font-mono focus:outline-none focus:border-white/30"
         />
       )}
@@ -50,7 +79,7 @@ export function RoomSettingsPanel({ settings }: RoomSettingsPanelProps) {
       {type === 'select' && options && (
         <select
           value={local[key] as string}
-          onChange={(e) => setLocal((prev: RoomSettings) => ({ ...prev, [key]: e.target.value }))}
+          onChange={(e) => setLocal((prev: RoomSettings) => ({ ...prev, [key]: e.target.value as RoomSettings['gameSpeed'] }))}
           className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-sm text-white font-body focus:outline-none focus:border-white/30"
         >
           {options.map((o) => (
@@ -95,6 +124,10 @@ export function RoomSettingsPanel({ settings }: RoomSettingsPanelProps) {
       ])}
       {field('Stack Draw Cards', 'stackDrawCards', 'toggle')}
       {field('Force Play', 'forcePlay', 'toggle')}
+
+      {error && (
+        <p className="text-xs text-red-400 font-body">{error}</p>
+      )}
 
       <Button
         variant="primary"

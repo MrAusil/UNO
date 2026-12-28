@@ -1,22 +1,37 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getSocket } from '@/lib/socket';
 import { useGameState } from '@/hooks/useGameState';
 import { soundManager } from '@/utils/soundManager';
 
 export function UnoButton() {
-  const { shouldShowUno, gameState, localPlayer } = useGameState();
+  const { shouldShowUno, gameState, localPlayer, hand } = useGameState();
   const [hasCalled, setHasCalled] = useState(false);
+
+  useEffect(() => {
+    if (hand.length > 2) {
+      setHasCalled(false);
+    } else if (localPlayer?.hasCalledUno) {
+      setHasCalled(true);
+    }
+  }, [hand.length, localPlayer?.hasCalledUno]);
 
   const handleCallUno = () => {
     if (hasCalled) return;
     setHasCalled(true);
     const socket = getSocket();
-    socket.emit('call_uno');
+    socket.emit(
+      'call_uno',
+      gameState.gameId ? { roomCode: gameState.gameId } : undefined,
+      (response) => {
+        if (response?.error) {
+          setHasCalled(false);
+        }
+      }
+    );
     soundManager.play('uno_call');
-    setTimeout(() => setHasCalled(false), 5000);
   };
 
   // Show challenge button for other players with 1 card who haven't called UNO
@@ -62,7 +77,10 @@ export function UnoButton() {
               whileTap={{ scale: 0.9 }}
               onClick={() => {
                 const socket = getSocket();
-                socket.emit('challenge_uno', { targetPlayerId: challengeable.id });
+                socket.emit('challenge_uno', {
+                  targetPlayerId: challengeable.id,
+                  roomCode: gameState.gameId || undefined,
+                });
               }}
               className="px-5 py-2 rounded-full bg-orange-600 text-white font-display text-lg tracking-wider uppercase border-2 border-orange-400/30 hover:bg-orange-500 transition-colors"
               aria-label={`Challenge ${challengeable.name} for not calling UNO`}

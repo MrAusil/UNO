@@ -3,25 +3,24 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Users, Wifi, WifiOff, ChevronRight } from 'lucide-react';
-import { useRouter } from 'next/navigation';
 import { connectSocket } from '@/lib/socket';
+import { PLAYER_AVATAR_KEY, PLAYER_NAME_KEY } from '@/lib/constants';
 import { useSocketStore } from '@/store/socketStore';
 import { usePlayerStore } from '@/store/playerStore';
 import { useRoom } from '@/hooks/useRoom';
+import { useSocket } from '@/hooks/useSocket';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { FloatingCards } from '@/components/animations/FloatingCards';
 import { AVATARS } from '@/types/player';
-import { modalVariants, staggerContainerVariants, playerJoinVariants } from '@/utils/animationUtils';
-import { useSocket } from '@/hooks/useSocket';
+import { modalVariants } from '@/utils/animationUtils';
 
 type Mode = null | 'create' | 'join';
 
 export default function HomePage() {
-  // Initialize socket connection
   useSocket();
 
-  const { isConnected, isConnecting, error: socketError } = useSocketStore();
+  const { isConnected, isConnecting } = useSocketStore();
   const { localPlayer } = usePlayerStore();
   const { createRoom, joinRoom } = useRoom();
 
@@ -32,9 +31,13 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Ensure socket is connected
   useEffect(() => {
     connectSocket();
+    const savedName = localStorage.getItem(PLAYER_NAME_KEY);
+    const savedAvatar = localStorage.getItem(PLAYER_AVATAR_KEY);
+    if (savedName && !playerName) setPlayerName(savedName);
+    if (savedAvatar && AVATARS.includes(savedAvatar)) setSelectedAvatar(savedAvatar);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleCreate = async () => {
@@ -72,7 +75,10 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-uno-dark relative flex flex-col items-center justify-center overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-radial from-red-900/10 via-transparent to-transparent" />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'radial-gradient(circle at center, rgba(127, 29, 29, 0.15) 0%, transparent 70%)' }}
+      />
       <FloatingCards />
 
       {/* Content */}
@@ -161,7 +167,6 @@ export default function HomePage() {
               exit="exit"
               className="bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex flex-col gap-5"
             >
-              {/* Back button */}
               <button
                 onClick={() => { setMode(null); setError(null); }}
                 className="flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-body transition-colors w-fit"
@@ -195,7 +200,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Name input */}
               <Input
                 label="Your Name"
                 placeholder="Enter your name…"
@@ -210,7 +214,6 @@ export default function HomePage() {
                 }}
               />
 
-              {/* Room code (join only) */}
               {mode === 'join' && (
                 <Input
                   label="Room Code"
@@ -223,7 +226,6 @@ export default function HomePage() {
                 />
               )}
 
-              {/* Error */}
               <AnimatePresence>
                 {error && (
                   <motion.p
@@ -258,7 +260,6 @@ export default function HomePage() {
           )}
         </AnimatePresence>
 
-        {/* Footer */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
