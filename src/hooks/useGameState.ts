@@ -21,13 +21,17 @@ export function useGameState() {
   );
 
   const playableCardIds = useMemo(() => {
-    if (!isMyTurn || !topCard || !gameState.currentColor) return [];
+    if (!isMyTurn || !topCard) return [];
+    if (!gameState.currentColor && topCard.color !== 'wild') return [];
     return getPlayableCards(hand, topCard, gameState.currentColor);
   }, [isMyTurn, hand, topCard, gameState.currentColor]);
 
   const shouldShowUno = useMemo(
-    () => isMyTurn && hand.length === 1,
-    [isMyTurn, hand.length]
+    () =>
+      gameState.status === 'playing' &&
+      !localPlayer?.hasCalledUno &&
+      (hand.length === 1 || (isMyTurn && hand.length === 2)),
+    [gameState.status, isMyTurn, hand.length, localPlayer?.hasCalledUno]
   );
 
   const otherPlayers = useMemo(

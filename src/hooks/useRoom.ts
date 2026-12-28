@@ -12,28 +12,29 @@ import type { RoomSettings } from '@/types/room';
 
 export function useRoom() {
   const router = useRouter();
-  const { setRoom, setGameState, clearRoom } = useGameStore();
+  const { setRoom, setGameState, resetAll } = useGameStore();
   const { setLocalPlayer, setHand, clearHand } = usePlayerStore();
-  const { isConnected } = useSocketStore();
+  const isConnected = useSocketStore((state) => state.isConnected);
 
   const createRoom = useCallback(
     async (playerName: string, avatar: string, settings?: Partial<RoomSettings>) => {
       const socket = getSocket();
+      localStorage.setItem(PLAYER_NAME_KEY, playerName);
+      localStorage.setItem(PLAYER_AVATAR_KEY, avatar);
+
       return new Promise<{ success: boolean; code?: string; error?: string }>((resolve) => {
         socket.emit('create_room', { playerName, avatar, settings }, (response) => {
           if (response.success && response.room) {
             const normalized = normalizeRoomState(response.room as never);
             const localPlayer = normalized.players.find((player) => player.id === response.playerId);
 
+            resetAll();
             setRoom(normalized.room);
             setGameState(normalized.gameState);
             setHand(localPlayer?.hand || []);
             if (localPlayer) {
               setLocalPlayer(localPlayer);
             }
-
-            localStorage.setItem(PLAYER_NAME_KEY, playerName);
-            localStorage.setItem(PLAYER_AVATAR_KEY, avatar);
 
             router.push(`/room/${normalized.room.code}`);
             resolve({ success: true, code: normalized.room.code });
@@ -44,18 +45,23 @@ export function useRoom() {
         });
       });
     },
-    [router, setGameState, setHand, setLocalPlayer, setRoom]
+    [router, resetAll, setGameState, setHand, setLocalPlayer, setRoom]
   );
 
   const joinRoom = useCallback(
     async (roomCode: string, playerName: string, avatar: string) => {
       const socket = getSocket();
+      const normalizedCode = roomCode.trim().toUpperCase();
+      localStorage.setItem(PLAYER_NAME_KEY, playerName);
+      localStorage.setItem(PLAYER_AVATAR_KEY, avatar);
+
       return new Promise<{ success: boolean; error?: string }>((resolve) => {
-        socket.emit('join_room', { roomCode, playerName, avatar }, (response) => {
+        socket.emit('join_room', { roomCode: normalizedCode, playerName, avatar }, (response) => {
           if (response.success && response.room) {
             const normalized = normalizeRoomState(response.room as never);
             const localPlayer = normalized.players.find((player) => player.id === response.playerId);
 
+            resetAll();
             setRoom(normalized.room);
             setGameState(normalized.gameState);
             setHand(localPlayer?.hand || []);
@@ -63,10 +69,7 @@ export function useRoom() {
               setLocalPlayer(localPlayer);
             }
 
-            localStorage.setItem(PLAYER_NAME_KEY, playerName);
-            localStorage.setItem(PLAYER_AVATAR_KEY, avatar);
-
-            router.push(`/room/${roomCode}`);
+            router.push(`/room/${normalized.room.code}`);
             resolve({ success: true });
             return;
           }
@@ -75,17 +78,17 @@ export function useRoom() {
         });
       });
     },
-    [router, setGameState, setHand, setLocalPlayer, setRoom]
+    [router, resetAll, setGameState, setHand, setLocalPlayer, setRoom]
   );
 
   const leaveRoom = useCallback(() => {
     const socket = getSocket();
     const roomCode = useGameStore.getState().room?.code;
     socket.emit('leave_room', roomCode ? { roomCode } : undefined);
-    clearRoom();
+    resetAll();
     clearHand();
     router.push('/');
-  }, [router, clearRoom, clearHand]);
+  }, [router, resetAll, clearHand]);
 
   const startGame = useCallback(async () => {
     const socket = getSocket();
@@ -99,8 +102,9 @@ export function useRoom() {
 
   const updateSettings = useCallback(async (settings: Partial<RoomSettings>) => {
     const socket = getSocket();
+    const roomCode = useGameStore.getState().room?.code;
     return new Promise<{ success: boolean; error?: string }>((resolve) => {
-      socket.emit('update_settings', settings, (response) => {
+      socket.emit('update_settings', { ...settings, roomCode }, (response) => {
         resolve(response);
       });
     });
@@ -108,8 +112,9 @@ export function useRoom() {
 
   const kickPlayer = useCallback(async (playerId: string) => {
     const socket = getSocket();
+    const roomCode = useGameStore.getState().room?.code;
     return new Promise<{ success: boolean; error?: string }>((resolve) => {
-      socket.emit('kick_player', { playerId }, (response) => {
+      socket.emit('kick_player', { playerId, roomCode }, (response) => {
         resolve(response);
       });
     });
@@ -117,7 +122,8 @@ export function useRoom() {
 
   const setReady = useCallback((isReady: boolean) => {
     const socket = getSocket();
-    socket.emit('set_ready', { isReady });
+    const roomCode = useGameStore.getState().room?.code;
+    socket.emit('set_ready', { isReady, roomCode });
   }, []);
 
   const copyInviteLink = useCallback((roomCode: string) => {
