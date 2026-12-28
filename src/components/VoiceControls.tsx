@@ -9,7 +9,8 @@ export function VoiceControls() {
   return (
     <div className="flex items-center gap-2 bg-slate-900/80 p-2 rounded-full border border-slate-700/50 backdrop-blur-md shadow-lg transition-all hover:bg-slate-800/80">
       <button
-        onClick={toggleMicAction || undefined}
+        onClick={micPermissionDenied ? undefined : (toggleMicAction || undefined)}
+        disabled={micPermissionDenied}
         title={micPermissionDenied ? 'Microphone permission denied' : (isMicEnabled ? 'Mute Microphone' : 'Unmute Microphone')}
         className={`p-3 rounded-full flex items-center justify-center transition-all ${
           micPermissionDenied 
