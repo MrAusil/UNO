@@ -11,10 +11,15 @@ const { CLIENT_URL } = require('./config/env');
 
 const app = express();
 
+const allowedOrigins = String(CLIENT_URL || 'http://localhost:3000')
+    .split(',')
+    .map(o => o.trim())
+    .filter(Boolean);
+
 // Security Middlewares
 app.use(helmet());
 app.use(cors({
-    origin: CLIENT_URL,
+    origin: allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true
 }));

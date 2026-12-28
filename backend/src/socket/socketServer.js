@@ -6,10 +6,18 @@ const setupSocketEvents = require('./socketEvents');
 const { CLIENT_URL } = require('../config/env');
 const logger = require('../utils/logger');
 
+const parseOrigins = (clientUrl) => {
+    const origins = String(clientUrl || 'http://localhost:3000')
+        .split(',')
+        .map(o => o.trim())
+        .filter(Boolean);
+    return origins.length === 1 ? origins[0] : origins;
+};
+
 const initializeSocket = (httpServer) => {
     const io = new Server(httpServer, {
         cors: {
-            origin: CLIENT_URL,
+            origin: parseOrigins(CLIENT_URL),
             methods: ['GET', 'POST'],
             credentials: true
         }
@@ -18,6 +26,7 @@ const initializeSocket = (httpServer) => {
     // Redis adapter for horizontal scaling
     if (redisConfig.redisClient) {
         const subClient = redisConfig.redisClient.duplicate();
+        subClient.on('error', (err) => logger.error('Redis SubClient Error', err));
         Promise.all([subClient.connect()]).then(() => {
             io.adapter(createAdapter(redisConfig.redisClient, subClient));
             logger.info('Socket.IO Redis adapter initialized');
