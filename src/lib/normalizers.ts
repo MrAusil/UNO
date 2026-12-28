@@ -8,9 +8,11 @@ type BackendPlayer = {
   username: string;
   avatar?: string;
   hand?: Card[];
+  cardCount?: number;
   calledUNO?: boolean;
   connected?: boolean;
   isReady?: boolean;
+  score?: number;
 };
 
 type BackendRoomState = {
@@ -19,11 +21,13 @@ type BackendRoomState = {
   players: BackendPlayer[];
   gameState?: {
     deck?: Card[];
+    deckCount?: number;
     discardPile?: Card[];
     currentPlayerIndex?: number;
     direction?: number;
     currentColor?: Card['color'] | null;
     winner?: BackendPlayer | null;
+    round?: number;
   } | null;
   settings?: Partial<RoomSettings>;
   maxPlayers?: number;
@@ -41,13 +45,13 @@ export function normalizeRoomState(roomState: BackendRoomState) {
   const players: Player[] = roomState.players.map((player) => ({
     id: player.playerId,
     name: player.username,
-    avatar: player.avatar || 'default',
-    cardCount: player.hand?.length || 0,
+    avatar: player.avatar || '🦊',
+    cardCount: typeof player.cardCount === 'number' ? player.cardCount : (player.hand?.length || 0),
     hand: player.hand || [],
     isHost: player.playerId === roomState.hostId,
     isReady: player.playerId === roomState.hostId ? true : !!player.isReady,
     isConnected: player.connected !== false,
-    score: 0,
+    score: typeof player.score === 'number' ? player.score : 0,
     hasCalledUno: !!player.calledUNO,
   }));
 
@@ -84,12 +88,15 @@ export function normalizeRoomState(roomState: BackendRoomState) {
     players,
     currentPlayerId: currentPlayer?.playerId || null,
     direction: roomState.gameState?.direction === -1 ? 'counterclockwise' : 'clockwise',
-    deckCount: roomState.gameState?.deck?.length || 0,
+    deckCount:
+      typeof roomState.gameState?.deckCount === 'number'
+        ? roomState.gameState.deckCount
+        : (roomState.gameState?.deck?.length || 0),
     discardPile: [...(roomState.gameState?.discardPile || [])].reverse(),
     currentColor: roomState.gameState?.currentColor || null,
     turnTimer: mergedSettings.turnTimer,
     maxTurnTime: mergedSettings.turnTimer,
-    round: 1,
+    round: roomState.gameState?.round || 1,
     winner,
     unoCallerId: null,
   };

@@ -1,8 +1,9 @@
 import type { Card, CardColor, CardValue } from '@/types/game';
 
-export function canPlayCard(card: Card, topCard: Card, currentColor: CardColor): boolean {
+export function canPlayCard(card: Card, topCard: Card, currentColor: CardColor | null): boolean {
   if (card.color === 'wild') return true;
-  if (card.color === currentColor) return true;
+  if (topCard.color === 'wild' && !currentColor) return true;
+  if (currentColor && card.color === currentColor) return true;
   if (card.value === topCard.value) return true;
   return false;
 }
@@ -19,7 +20,7 @@ export function getCardLabel(card: Card): string {
 }
 
 export function getCardPoints(card: Card): number {
-  const numVal = parseInt(card.value);
+  const numVal = parseInt(card.value, 10);
   if (!isNaN(numVal)) return numVal;
   if (card.value === 'skip' || card.value === 'reverse' || card.value === 'draw_two') return 20;
   if (card.value === 'wild' || card.value === 'wild_draw_four') return 50;
@@ -87,7 +88,7 @@ export function generateCardId(): string {
   return `card-${Math.random().toString(36).substr(2, 9)}`;
 }
 
-export function getPlayableCards(hand: Card[], topCard: Card, currentColor: CardColor): string[] {
+export function getPlayableCards(hand: Card[], topCard: Card, currentColor: CardColor | null): string[] {
   return hand
     .filter((card) => canPlayCard(card, topCard, currentColor))
     .map((card) => card.id);
