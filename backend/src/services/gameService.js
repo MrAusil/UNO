@@ -1,12 +1,17 @@
+const mongoose = require('mongoose');
 const GameHistory = require('../models/GameHistory');
 const Room = require('../models/Room');
 const logger = require('../utils/logger');
 
 const saveGameToDb = async (roomState) => {
     try {
+        if (mongoose.connection.readyState !== 1) {
+            logger.warn(`Skipping DB save for room ${roomState?.roomCode}: MongoDB not connected`);
+            return;
+        }
+
         const { roomCode, players, gameState, hostId, status } = roomState;
 
-        // Save Game History
         await GameHistory.create({
             roomCode,
             players: players.map(p => p.username),
@@ -15,7 +20,6 @@ const saveGameToDb = async (roomState) => {
             moves: gameState.totalMoves || 0
         });
 
-        // Update Room record
         await Room.findOneAndUpdate(
             { roomCode },
             { status, players: players.map(p => p.username), host: hostId },
