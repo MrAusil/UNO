@@ -3,11 +3,13 @@ import type { Card, CardColor, ChatMessage, RoomSettings } from './game';
 export interface ServerToClientEvents {
   player_joined: (data: { playerId: string; playerName: string; roomState: unknown }) => void;
   player_left: (data: { playerId: string; roomState?: unknown }) => void;
+  player_disconnected: (data: { playerId: string; roomState?: unknown }) => void;
   room_update: (data: { roomState: unknown }) => void;
   game_started: (data: { roomState: unknown }) => void;
   card_played: (data: { playerId: string; card: Card; chosenColor?: CardColor; roomState: unknown }) => void;
   cards_drawn: (data: { playerId: string; numCards: number; drawnCards?: Card[]; roomState: unknown }) => void;
   turn_changed: (data: { currentPlayerId: string; timer: number; roomState?: unknown }) => void;
+  turn_timer_expired: (data: { playerId: string }) => void;
   color_selected: (data: { color: CardColor; playerId: string }) => void;
   uno_called: (data: { playerId: string; playerName: string; roomState?: unknown }) => void;
   uno_challenge: (data: { challengerId: string; targetId: string; success: boolean; roomState?: unknown }) => void;
@@ -51,13 +53,16 @@ export interface ClientToServerEvents {
     data: { roomCode?: string } | undefined,
     callback: (response: { success: boolean; cards?: Card[]; error?: string }) => void
   ) => void;
-  choose_color: (data: { color: CardColor }) => void;
+  choose_color: (
+    data: { color: CardColor; roomCode?: string },
+    callback?: (response: { success: boolean; error?: string }) => void
+  ) => void;
   call_uno: (
     data?: { roomCode?: string },
     callback?: (response: { success?: boolean; error?: string }) => void
   ) => void;
   challenge_uno: (
-    data: { targetPlayerId: string },
+    data: { targetPlayerId: string; roomCode?: string },
     callback?: (response: { success?: boolean; error?: string }) => void
   ) => void;
   send_chat: (
@@ -65,15 +70,15 @@ export interface ClientToServerEvents {
     callback?: (response: { success?: boolean; error?: string }) => void
   ) => void;
   set_ready: (
-    data: { isReady: boolean },
+    data: { isReady: boolean; roomCode?: string },
     callback?: (response: { success?: boolean; error?: string }) => void
   ) => void;
   update_settings: (
-    data: Partial<RoomSettings>,
+    data: Partial<RoomSettings> & { roomCode?: string },
     callback: (response: { success: boolean; error?: string }) => void
   ) => void;
   kick_player: (
-    data: { playerId: string },
+    data: { playerId: string; roomCode?: string },
     callback: (response: { success: boolean; error?: string }) => void
   ) => void;
   join_voice: (

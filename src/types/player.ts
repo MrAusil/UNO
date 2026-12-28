@@ -17,7 +17,7 @@ export interface LocalPlayer extends Player {
 
 export const AVATARS = [
   '🦊', '🐼', '🦁', '🐯', '🦅', '🐸', '🦋', '🦄',
-  '🐉', '🦋', '🐺', '🦊', '🐻', '🦝', '🦈', '🦂',
+  '🐉', '🐙', '🐺', '🐧', '🐻', '🦝', '🦈', '🦂',
 ];
 
 export function getRandomAvatar(): string {

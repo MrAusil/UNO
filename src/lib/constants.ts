@@ -39,16 +39,18 @@ export const DEFAULT_TURN_TIMER = 30;
 
 export const SOCKET_EVENTS = {
   // Server → Client
-  PLAYER_JOIN: 'player_join',
-  PLAYER_LEAVE: 'player_leave',
+  PLAYER_JOIN: 'player_joined',
+  PLAYER_LEAVE: 'player_left',
+  PLAYER_DISCONNECTED: 'player_disconnected',
   ROOM_UPDATE: 'room_update',
-  GAME_START: 'game_start',
-  DEAL_CARDS: 'deal_cards',
+  GAME_START: 'game_started',
   CARD_PLAYED: 'card_played',
-  DRAW_CARDS: 'draw_cards',
-  TURN_CHANGE: 'turn_change',
+  DRAW_CARDS: 'cards_drawn',
+  TURN_CHANGE: 'turn_changed',
+  TURN_TIMER_EXPIRED: 'turn_timer_expired',
   COLOR_SELECTED: 'color_selected',
   UNO_CALLED: 'uno_called',
+  UNO_CHALLENGE: 'uno_challenge',
   GAME_OVER: 'game_over',
   CHAT_MESSAGE: 'chat_message',
   TIMER_UPDATE: 'timer_update',
@@ -76,3 +78,4 @@ export const SOCKET_EVENTS = {
 export const SOUND_ENABLED_KEY = 'uno_sound_enabled';
 export const PLAYER_NAME_KEY = 'uno_player_name';
 export const PLAYER_AVATAR_KEY = 'uno_player_avatar';
+export const PLAYER_ID_KEY = 'uno_player_id';
