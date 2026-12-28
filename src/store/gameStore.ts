@@ -1,32 +1,31 @@
 import { create } from 'zustand';
 import type { GameState, ChatMessage, CardColor } from '@/types/game';
 import type { Player } from '@/types/player';
-import type { Room, RoomSettings } from '@/types/room';
-import { DEFAULT_ROOM_SETTINGS } from '@/types/room';
+import type { Room } from '@/types/room';
 
 interface GameStore {
   // Room state
   room: Room | null;
-  
+
   // Game state
   gameState: GameState;
-  
+
   // Chat
   chatMessages: ChatMessage[];
   unreadCount: number;
   isChatOpen: boolean;
-  
+
   // UI state
   showColorPicker: boolean;
   showUnoButton: boolean;
   showWinScreen: boolean;
   pendingWildCardId: string | null;
-  
+
   // Actions - Room
   setRoom: (room: Room) => void;
   updateRoom: (partial: Partial<Room>) => void;
   clearRoom: () => void;
-  
+
   // Actions - Game
   setGameState: (state: Partial<GameState>) => void;
   updatePlayers: (players: Player[]) => void;
@@ -36,12 +35,14 @@ interface GameStore {
   setDeckCount: (count: number) => void;
   setTurnTimer: (time: number) => void;
   resetGame: () => void;
-  
+  resetAll: () => void;
+
   // Actions - Chat
   addChatMessage: (message: ChatMessage) => void;
+  clearChat: () => void;
   clearUnread: () => void;
   toggleChat: () => void;
-  
+
   // Actions - UI
   setShowColorPicker: (show: boolean, cardId?: string) => void;
   setShowUnoButton: (show: boolean) => void;
@@ -64,7 +65,7 @@ const initialGameState: GameState = {
   unoCallerId: null,
 };
 
-export const useGameStore = create<GameStore>((set, get) => ({
+export const useGameStore = create<GameStore>((set) => ({
   room: null,
   gameState: initialGameState,
   chatMessages: [],
@@ -76,12 +77,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
   pendingWildCardId: null,
 
   setRoom: (room) => set({ room }),
-  
+
   updateRoom: (partial) =>
     set((state) => ({
       room: state.room ? { ...state.room, ...partial } : null,
     })),
-  
+
   clearRoom: () => set({ room: null }),
 
   setGameState: (partial) =>
@@ -123,13 +124,33 @@ export const useGameStore = create<GameStore>((set, get) => ({
     })),
 
   resetGame: () =>
-    set({ gameState: initialGameState, showWinScreen: false }),
+    set({
+      gameState: initialGameState,
+      showWinScreen: false,
+      showColorPicker: false,
+      pendingWildCardId: null,
+    }),
+
+  resetAll: () =>
+    set({
+      room: null,
+      gameState: initialGameState,
+      chatMessages: [],
+      unreadCount: 0,
+      isChatOpen: false,
+      showColorPicker: false,
+      showUnoButton: false,
+      showWinScreen: false,
+      pendingWildCardId: null,
+    }),
 
   addChatMessage: (message) =>
     set((state) => ({
       chatMessages: [...state.chatMessages, message].slice(-100),
       unreadCount: state.isChatOpen ? 0 : state.unreadCount + 1,
     })),
+
+  clearChat: () => set({ chatMessages: [], unreadCount: 0 }),
 
   clearUnread: () => set({ unreadCount: 0 }),
 
