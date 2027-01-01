@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="../vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <style>
+      .fan-row { display: flex; align-items: center; justify-content: center; gap: 22px; margin-bottom: 12px; }
+      .cta-pill {
+        margin-top: 10px;
+        padding: 20px 48px;
+        border-radius: 16px;
+        background: #B91C1C;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #FFFFFF;
+        font-family: var(--font-body);
+        font-size: 32px;
+        font-weight: 700;
+        box-shadow: 0 18px 45px rgba(230, 57, 70, 0.45);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="scene-8" data-width="1920" data-height="1080">
+      <div class="scene-box outro">
+      <div class="fan-row">
+        <div id="s8-c1" class="uno-card sm card-red" style="transform:rotate(-14deg) translateY(16px);"><div class="uno-card-inner"></div><div class="uno-card-corner-tl" data-layout-ignore>7</div><div class="uno-card-corner-br" data-layout-ignore>7</div><div class="uno-card-oval"><div class="uno-card-value">7</div></div></div>
+        <div id="s8-c2" class="uno-card sm card-blue" style="transform:rotate(-7deg) translateY(6px);"><div class="uno-card-inner"></div><div class="uno-card-corner-tl" data-layout-ignore>↺</div><div class="uno-card-corner-br" data-layout-ignore>↺</div><div class="uno-card-oval"><div class="uno-card-value">↺</div></div></div>
+        <div id="s8-c3" class="uno-card sm card-wild"><div class="uno-card-inner"></div><div class="uno-card-corner-tl" data-layout-ignore>+4</div><div class="uno-card-corner-br" data-layout-ignore>+4</div><div class="uno-card-oval"><div class="uno-card-value">+4</div></div></div>
+        <div id="s8-c4" class="uno-card sm card-green" style="transform:rotate(7deg) translateY(6px);"><div class="uno-card-inner"></div><div class="uno-card-corner-tl" data-layout-ignore>+2</div><div class="uno-card-corner-br" data-layout-ignore>+2</div><div class="uno-card-oval"><div class="uno-card-value">+2</div></div></div>
+        <div id="s8-c5" class="uno-card sm card-yellow" style="transform:rotate(14deg) translateY(16px);"><div class="uno-card-inner"></div><div class="uno-card-corner-tl" data-layout-ignore>⊘</div><div class="uno-card-corner-br" data-layout-ignore>⊘</div><div class="uno-card-oval"><div class="uno-card-value">⊘</div></div></div>
+      </div>
+
+      <h1 id="s8-title" class="headline-xl" style="font-size:112px;">UNO MULTIPLAYER</h1>
+      <p id="s8-sub" class="subhead">2–8 players · Real-time multiplayer · No account needed</p>
+      <div id="s8-cta" class="cta-pill">Create a Room. Deal in Seconds.</div>
+      <div id="s8-stack" style="font-family:var(--font-mono); font-size:28px; color:#E2E8F0; margin-top:8px;">
+        Next.js 14 · TypeScript · Socket.IO · WebRTC · MongoDB
+      </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(["#s8-c1", "#s8-c2", "#s8-c3", "#s8-c4", "#s8-c5"], { opacity: 0, y: 36, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, stagger: 0.08, ease: "back.out(1.4)" }, 0.15);
+      tl.fromTo("#s8-title", { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.57); // beat-locked: 54.57s
+      tl.fromTo("#s8-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.1);
+      tl.fromTo("#s8-cta", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.65);
+      tl.fromTo("#s8-stack", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.19);
+      window.__timelines["scene-8"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

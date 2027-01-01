@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="../vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <style>
+      .arch-stack { display: flex; flex-direction: column; gap: 20px; margin-top: 36px; }
+      .arch-row {
+        display: grid;
+        grid-template-columns: 230px 490px 1fr;
+        gap: 30px;
+        align-items: center;
+        background: #16213E;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 18px;
+        padding: 24px 32px;
+      }
+      .arch-layer { font-family: var(--font-mono); font-size: 20px; font-weight: 700; letter-spacing: 0.12em; color: #FDE68A; }
+      .arch-tech { font-family: var(--font-display); font-size: 36px; color: #FFFFFF; letter-spacing: 0.02em; }
+      .arch-detail { font-size: 28px; color: #E2E8F0; line-height: 1.3; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="scene-7" data-width="1920" data-height="1080">
+      <div class="scene-box">
+      <div id="s7-head">
+        <div class="eyebrow-pill" data-layout-ignore><span class="eyebrow-dot"></span>ENGINEERING</div>
+        <h2 class="headline-lg" style="margin-top:16px;">Server-Authoritative Architecture</h2>
+      </div>
+
+      <div class="arch-stack">
+        <div id="s7-r1" class="arch-row">
+          <div class="arch-layer" data-layout-ignore>01 · CLIENT</div>
+          <div class="arch-tech">Next.js 14 · Zustand · Motion</div>
+          <div class="arch-detail">Strict TypeScript UI & Web Audio SFX</div>
+        </div>
+        <div id="s7-r2" class="arch-row">
+          <div class="arch-layer" data-layout-ignore>02 · TRANSPORT</div>
+          <div class="arch-tech">Express 5 · Socket.IO</div>
+          <div class="arch-detail">Per-viewer hand sanitization & WebRTC signaling</div>
+        </div>
+        <div id="s7-r3" class="arch-row">
+          <div class="arch-layer" data-layout-ignore>03 · ENGINE</div>
+          <div class="arch-tech">UnoEngine (Node.js)</div>
+          <div class="arch-detail">108-card rules, Skip, Reverse & UNO Challenge</div>
+        </div>
+        <div id="s7-r4" class="arch-row">
+          <div class="arch-layer" data-layout-ignore>04 · STORAGE</div>
+          <div class="arch-tech">Redis · MongoDB · Fallback</div>
+          <div class="arch-detail">2h room TTL cache & match history persistence</div>
+        </div>
+      </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s7-head", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+      tl.fromTo("#s7-r1", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 0.52); // beat-locked: 48.02s
+      tl.fromTo("#s7-r2", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 1.25);
+      tl.fromTo("#s7-r3", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 2.00);
+      tl.fromTo("#s7-r4", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 2.79);
+      tl.to("#root", { opacity: 0, duration: 0.25, ease: "power2.in" }, 6.2);
+      window.__timelines["scene-7"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

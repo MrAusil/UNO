@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>UNO Multiplayer — Product Showcase</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script src="assets/audio-envelope.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0D0D0D; }
+      #ambient-crimson {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, rgba(230, 57, 70, 0.22) 0%, rgba(13, 13, 13, 0) 68%);
+        pointer-events: none;
+        opacity: 0.65;
+      }
+      #ambient-felt {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, #1a3a2a 0%, #0d1f16 70%, #080f0b 100%);
+        pointer-events: none;
+        opacity: 0;
+      }
+      .clip { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+      <div id="ambient-crimson" class="clip" data-start="0" data-duration="60" data-track-index="0"></div>
+      <div id="ambient-felt" class="clip" data-start="0" data-duration="60" data-track-index="0"></div>
+
+      <div id="scene-1-slot" class="clip" data-composition-id="scene-1" data-composition-src="compositions/scene-1.html" data-start="0" data-duration="5.5" data-track-index="1"></div>
+      <div id="scene-2-slot" class="clip" data-composition-id="scene-2" data-composition-src="compositions/scene-2.html" data-start="5.5" data-duration="7.0" data-track-index="1"></div>
+      <div id="scene-3-slot" class="clip" data-composition-id="scene-3" data-composition-src="compositions/scene-3.html" data-start="12.5" data-duration="6.5" data-track-index="1"></div>
+      <div id="scene-4-slot" class="clip" data-composition-id="scene-4" data-composition-src="compositions/scene-4.html" data-start="19.0" data-duration="8.5" data-track-index="1"></div>
+      <div id="scene-5-slot" class="clip" data-composition-id="scene-5" data-composition-src="compositions/scene-5.html" data-start="27.5" data-duration="13.0" data-track-index="1"></div>
+      <div id="scene-6-slot" class="clip" data-composition-id="scene-6" data-composition-src="compositions/scene-6.html" data-start="40.5" data-duration="7.0" data-track-index="1"></div>
+      <div id="scene-7-slot" class="clip" data-composition-id="scene-7" data-composition-src="compositions/scene-7.html" data-start="47.5" data-duration="6.5" data-track-index="1"></div>
+      <div id="scene-8-slot" class="clip" data-composition-id="scene-8" data-composition-src="compositions/scene-8.html" data-start="54.0" data-duration="6.0" data-track-index="1"></div>
+
+      <audio id="bg-music" data-start="0" data-duration="60" data-track-index="10" data-volume="0.32" data-fade-in="1.0" data-fade-out="2.5" src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+      <audio id="sfx-1" data-start="0.52" data-duration="0.19" data-track-index="11" data-volume="0.60" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-2" data-start="6.50" data-duration="0.11" data-track-index="12" data-volume="0.65" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <audio id="sfx-3" data-start="7.58" data-duration="0.19" data-track-index="13" data-volume="0.65" src="assets/sfx/interface/drop_002.ogg"></audio>
+      <audio id="sfx-4" data-start="8.68" data-duration="0.15" data-track-index="14" data-volume="0.72" src="assets/sfx/impact/impactSoft_medium_004.ogg"></audio>
+      <audio id="sfx-5" data-start="13.05" data-duration="1.5" data-track-index="15" data-volume="0.68" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+      <audio id="sfx-6" data-start="20.70" data-duration="0.05" data-track-index="16" data-volume="0.62" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-7" data-start="22.88" data-duration="0.14" data-track-index="17" data-volume="0.68" src="assets/sfx/impact/impactSoft_medium_002.ogg"></audio>
+      <audio id="sfx-8" data-start="25.05" data-duration="0.11" data-track-index="18" data-volume="0.60" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <audio id="sfx-9" data-start="27.60" data-duration="0.60" data-track-index="19" data-volume="0.65" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+      <audio id="sfx-10" data-start="35.42" data-duration="0.69" data-track-index="20" data-volume="0.65" src="assets/sfx/casino/card-place-1.ogg"></audio>
+      <audio id="sfx-11" data-start="37.60" data-duration="0.05" data-track-index="21" data-volume="0.62" src="assets/sfx/interface/click_002.ogg"></audio>
+      <audio id="sfx-12" data-start="39.24" data-duration="0.13" data-track-index="22" data-volume="0.66" src="assets/sfx/interface/bong_001.ogg"></audio>
+      <audio id="sfx-13" data-start="42.50" data-duration="0.62" data-track-index="23" data-volume="0.60" src="assets/sfx/interface/switch_007.ogg"></audio>
+      <audio id="sfx-14" data-start="44.70" data-duration="0.19" data-track-index="24" data-volume="0.60" src="assets/sfx/interface/drop_002.ogg"></audio>
+      <audio id="sfx-15" data-start="48.00" data-duration="0.05" data-track-index="25" data-volume="0.60" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-16" data-start="50.15" data-duration="0.05" data-track-index="26" data-volume="0.60" src="assets/sfx/interface/click_005.ogg"></audio>
+      <audio id="sfx-17" data-start="51.24" data-duration="0.19" data-track-index="27" data-volume="0.68" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-18" data-start="54.50" data-duration="0.66" data-track-index="28" data-volume="0.70" src="assets/sfx/impact/impactBell_heavy_003.ogg"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const rmsData = Array.isArray(window.__AUDIO_RMS) ? window.__AUDIO_RMS : [];
+      const crimsonGlow = document.getElementById("ambient-crimson");
+
+      tl.eventCallback("onUpdate", () => {
+        const frame = Math.min(Math.max(0, Math.floor(tl.time() * 30)), Math.max(0, rmsData.length - 1));
+        const rms = rmsData[frame] ?? 0.4;
+        if (crimsonGlow) {
+          crimsonGlow.style.opacity = (0.48 + rms * 0.36).toFixed(3);
+        }
+      });
+
+      tl.set("#ambient-felt", { opacity: 0 }, 0);
+      tl.to("#ambient-felt", { opacity: 0.92, duration: 0.5, ease: "power2.out" }, 27.5);
+      tl.to("#ambient-felt", { opacity: 0.15, duration: 0.45, ease: "power2.out" }, 40.5);
+      tl.to("#ambient-felt", { opacity: 0.85, duration: 0.5, ease: "power2.out" }, 54.0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
