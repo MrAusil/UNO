@@ -1,0 +1,1 @@
+Built UNO Multiplayer with Next.js 14, Socket.IO, and WebRTC: instant 6-character rooms, a server-authoritative 108-card engine, and built-in P2P voice chat with zero account sign-up.
