@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="../vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <style>
+      .s1-float { position: absolute; opacity: 0.3; }
+      #s1-center {
+        position: relative;
+        z-index: 2;
+        max-width: 1180px;
+        margin: 0 auto;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="scene-1" data-width="1920" data-height="1080">
+      <div class="scene-box">
+      <div class="s1-float" data-layout-ignore style="left: 110px; top: 140px; transform: rotate(-14deg);">
+        <div class="uno-card md card-red"><div class="uno-card-inner"></div><div class="uno-card-corner-tl">7</div><div class="uno-card-corner-br">7</div><div class="uno-card-oval"><div class="uno-card-value">7</div></div></div>
+      </div>
+      <div class="s1-float" data-layout-ignore style="left: 1580px; top: 160px; transform: rotate(12deg);">
+        <div class="uno-card md card-blue"><div class="uno-card-inner"></div><div class="uno-card-corner-tl">+2</div><div class="uno-card-corner-br">+2</div><div class="uno-card-oval"><div class="uno-card-value">+2</div></div></div>
+      </div>
+      <div class="s1-float" data-layout-ignore style="left: 200px; top: 690px; transform: rotate(18deg);">
+        <div class="uno-card md card-green"><div class="uno-card-inner"></div><div class="uno-card-corner-tl">↺</div><div class="uno-card-corner-br">↺</div><div class="uno-card-oval"><div class="uno-card-value">↺</div></div></div>
+      </div>
+      <div class="s1-float" data-layout-ignore style="left: 1520px; top: 680px; transform: rotate(-10deg);">
+        <div class="uno-card md card-yellow"><div class="uno-card-inner"></div><div class="uno-card-corner-tl">⊘</div><div class="uno-card-corner-br">⊘</div><div class="uno-card-oval"><div class="uno-card-value">⊘</div></div></div>
+      </div>
+      <div class="s1-float" data-layout-ignore style="left: 880px; top: 90px; transform: rotate(-6deg);">
+        <div class="uno-card sm card-wild"><div class="uno-card-inner"></div><div class="uno-card-corner-tl">+4</div><div class="uno-card-corner-br">+4</div><div class="uno-card-oval"><div class="uno-card-value">+4</div></div></div>
+      </div>
+
+      <div id="s1-center">
+        <div id="s1-pill" class="eyebrow-pill" data-layout-ignore><span class="eyebrow-dot"></span>MULTIPLAYER CARD TABLE</div>
+        <h1 id="s1-title" class="headline-xl">GAME NIGHT SHOULDN'T WAIT.</h1>
+        <p id="s1-sub" class="subhead">No downloads. No accounts. Just deal.</p>
+      </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s1-pill", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.12);
+      tl.fromTo("#s1-title", { opacity: 0, y: 26, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.56); // beat-locked: 0.56s
+      tl.fromTo("#s1-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 1.09);
+      tl.to(".s1-float", { y: -18, duration: 4.5, ease: "sine.inOut" }, 0.2);
+      tl.to("#root", { opacity: 0, duration: 0.25, ease: "power2.in" }, 5.2);
+      window.__timelines["scene-1"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
