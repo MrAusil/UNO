@@ -4,6 +4,18 @@ A production-ready multiplayer UNO game frontend built with Next.js 14, TypeScri
 
 ---
 
+## Product Showcase & Demo
+
+<a href="BRAG_EXECUTION/final/PROJECT_CINEMATIC_DEMO.mp4">
+  <img src="BRAG_EXECUTION/final/PROJECT_POSTER.jpg" alt="UNO Multiplayer Product Showcase Poster" width="100%" />
+</a>
+
+> **Watch the 60s Product Demo:** [PROJECT_CINEMATIC_DEMO.mp4](BRAG_EXECUTION/final/PROJECT_CINEMATIC_DEMO.mp4) · **Poster:** [PROJECT_POSTER.jpg](BRAG_EXECUTION/final/PROJECT_POSTER.jpg) · **Video Metadata:** [VIDEO_METADATA.md](BRAG_EXECUTION/final/VIDEO_METADATA.md)
+
+<video src="https://github.com/MrAusil/UNO/raw/main/BRAG_EXECUTION/final/PROJECT_CINEMATIC_DEMO.mp4" poster="https://github.com/MrAusil/UNO/raw/main/BRAG_EXECUTION/final/PROJECT_POSTER.jpg" controls width="100%"></video>
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
