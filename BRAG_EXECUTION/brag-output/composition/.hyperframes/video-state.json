@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "historyId": "c7cb9e22-ce9e-4b94-ac56-d51074483c67",
+  "currentRevision": "4dce4a4f-6e3b-4a4c-bfd1-bf646220f6a6",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\7a\\7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\90\\90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "assets/audio-envelope.js": {
+      "hash": "fd091dab8c4fb3ea52994a27ec37a3874b477d7b2caf8b6d68669a367b129026",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\fd\\fd091dab8c4fb3ea52994a27ec37a3874b477d7b2caf8b6d68669a367b129026"
+    },
+    "assets/audio-envelope.json": {
+      "hash": "f50e9d90a233099f75e8b0990a4598cc6d11fc238bcb86badfe7b319be1fb2dc",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\f5\\f50e9d90a233099f75e8b0990a4598cc6d11fc238bcb86badfe7b319be1fb2dc"
+    },
+    "assets/screenshots/01_landing_home.png": {
+      "hash": "4b5ef68749be311a2284597b2c7bd4b379bc6acdc07e8a30c11aca0a1d573642",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\4b\\4b5ef68749be311a2284597b2c7bd4b379bc6acdc07e8a30c11aca0a1d573642"
+    },
+    "assets/screenshots/02_create_room_form.png": {
+      "hash": "adb26a1ff282da09365d69e7444e99f25dc7b3038521ce95eb1e6658c95991e5",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\ad\\adb26a1ff282da09365d69e7444e99f25dc7b3038521ce95eb1e6658c95991e5"
+    },
+    "assets/screenshots/03_lobby_multiplayer.png": {
+      "hash": "cb75b31d0fc80e209561a36c8e8229338e26c9836492a747008b1c0d985627e3",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\cb\\cb75b31d0fc80e209561a36c8e8229338e26c9836492a747008b1c0d985627e3"
+    },
+    "assets/sfx/casino/card-place-1.ogg": {
+      "hash": "d8f26c33a665dcbdcc6f632f6050bc9dd548feb0d4942d4547615926d3926810",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\d8\\d8f26c33a665dcbdcc6f632f6050bc9dd548feb0d4942d4547615926d3926810"
+    },
+    "assets/sfx/casino/card-slide-1.ogg": {
+      "hash": "006cf9822d15d7063f8899e56041f41646df30adb6fbd8b974ee5d5420012690",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\00\\006cf9822d15d7063f8899e56041f41646df30adb6fbd8b974ee5d5420012690"
+    },
+    "assets/sfx/impact/impactBell_heavy_000.ogg": {
+      "hash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\94\\94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    "assets/sfx/impact/impactBell_heavy_003.ogg": {
+      "hash": "5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\55\\5572ccdeb3b62373b86fa955355b3a222c36e815f0636ba16165189a21cf2514"
+    },
+    "assets/sfx/impact/impactSoft_medium_001.ogg": {
+      "hash": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\76\\7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf"
+    },
+    "assets/sfx/impact/impactSoft_medium_002.ogg": {
+      "hash": "5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\50\\5069e3571a77d7f7aae9ef71d0364aa245fb7d64a7c8cc9956f221d03088c089"
+    },
+    "assets/sfx/impact/impactSoft_medium_004.ogg": {
+      "hash": "b0a4dea90eed47accf50b768beff1166f2f1486fb139e4d025b2427637624bca",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\b0\\b0a4dea90eed47accf50b768beff1166f2f1486fb139e4d025b2427637624bca"
+    },
+    "assets/sfx/interface/bong_001.ogg": {
+      "hash": "d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\d2\\d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710"
+    },
+    "assets/sfx/interface/click_002.ogg": {
+      "hash": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\ad\\adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+    },
+    "assets/sfx/interface/click_003.ogg": {
+      "hash": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\2f\\2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292"
+    },
+    "assets/sfx/interface/click_005.ogg": {
+      "hash": "a3ee7ebb036bc3cdc218ae52bb27548c4f49bcf07505274f8b61b1af8236acc2",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\a3\\a3ee7ebb036bc3cdc218ae52bb27548c4f49bcf07505274f8b61b1af8236acc2"
+    },
+    "assets/sfx/interface/drop_001.ogg": {
+      "hash": "692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\69\\692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af"
+    },
+    "assets/sfx/interface/drop_002.ogg": {
+      "hash": "4ac4d1cef7e936965cbf795852ca2020300b9e2ba7daa59f2bf4f1f7bf416218",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\4a\\4ac4d1cef7e936965cbf795852ca2020300b9e2ba7daa59f2bf4f1f7bf416218"
+    },
+    "assets/sfx/interface/switch_007.ogg": {
+      "hash": "eeaf60c2abc7e1b715e2b032401bcbf6b3753b77f96b238f861a034a75515967",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\ee\\eeaf60c2abc7e1b715e2b032401bcbf6b3753b77f96b238f861a034a75515967"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "623c6e8972e14c2b76ad2f3ce22816dfeb72a4211f8bb875b57e91bfdb82be16",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\62\\623c6e8972e14c2b76ad2f3ce22816dfeb72a4211f8bb875b57e91bfdb82be16"
+    },
+    "meta.json": {
+      "hash": "b8c5ec7fb5148fc42595a1105a94924732840e9fa46549e1fdae6456ea4e613d",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\b8\\b8c5ec7fb5148fc42595a1105a94924732840e9fa46549e1fdae6456ea4e613d"
+    },
+    "package.json": {
+      "hash": "f9dce4b174f12715d87b2cbb7b1db6f933c01989adfee2a804a79164db5ce773",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\f9\\f9dce4b174f12715d87b2cbb7b1db6f933c01989adfee2a804a79164db5ce773"
+    },
+    "vendor/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\92\\92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3": {
+      "hash": "5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\58\\5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1"
+    },
+    "assets/screenshots/04_gameplay_active_turn.png": {
+      "hash": "f1e4453560c047888049de463cc12e4a7c87c55f06128f70ad28ad566a6bdf50",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\f1\\f1e4453560c047888049de463cc12e4a7c87c55f06128f70ad28ad566a6bdf50"
+    },
+    "assets/screenshots/06_gameplay_turn_and_chat.png": {
+      "hash": "554aa1721459c66365b18d3615d7452bdbd4acb8e4a766abf3f5113c68edc1ec",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\55\\554aa1721459c66365b18d3615d7452bdbd4acb8e4a766abf3f5113c68edc1ec"
+    },
+    "assets/styles.css": {
+      "hash": "5881d18fb53002921f677aab15cc8e58aa9309ab0356ed6b9349da8620b99137",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\58\\5881d18fb53002921f677aab15cc8e58aa9309ab0356ed6b9349da8620b99137"
+    },
+    "compositions/scene-1.html": {
+      "hash": "781b316cccb8e18ffda598c7b2f52b1b725687357370eb7b9bd2fe8bd17b8259",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\78\\781b316cccb8e18ffda598c7b2f52b1b725687357370eb7b9bd2fe8bd17b8259"
+    },
+    "compositions/scene-2.html": {
+      "hash": "d1316ab40506b71b3aad55c697a2f0182b1ba174ba344df02bc08383306bbdca",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\d1\\d1316ab40506b71b3aad55c697a2f0182b1ba174ba344df02bc08383306bbdca"
+    },
+    "compositions/scene-3.html": {
+      "hash": "7200fe928e2b59586894de53474901884453e6996c9df389e7d9a20b5348e038",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\72\\7200fe928e2b59586894de53474901884453e6996c9df389e7d9a20b5348e038"
+    },
+    "compositions/scene-4.html": {
+      "hash": "f6d1a29b0f4324a372db37fd07ea6894f269563eaa8c265308d8399abddcc3a2",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\f6\\f6d1a29b0f4324a372db37fd07ea6894f269563eaa8c265308d8399abddcc3a2"
+    },
+    "compositions/scene-5.html": {
+      "hash": "bf1facde957e3370d3433713c69245ca1087af137f116e0e8c14df6efa81298f",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\bf\\bf1facde957e3370d3433713c69245ca1087af137f116e0e8c14df6efa81298f"
+    },
+    "compositions/scene-6.html": {
+      "hash": "27c931729b836ed97e0e7ae9351864af1f5d16ce0f80a2288ad0110947613d66",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\27\\27c931729b836ed97e0e7ae9351864af1f5d16ce0f80a2288ad0110947613d66"
+    },
+    "compositions/scene-7.html": {
+      "hash": "dc4d9dae3ae845afacfaffb59fe8edfbdb3718c8534a0b095f40ead661eeb8e0",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\dc\\dc4d9dae3ae845afacfaffb59fe8edfbdb3718c8534a0b095f40ead661eeb8e0"
+    },
+    "compositions/scene-8.html": {
+      "hash": "00d27581a53de4c6eec2f27cd615a941ca599184cd69d5f0c96d8ce6bcfb39ba",
+      "content": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\00\\00d27581a53de4c6eec2f27cd615a941ca599184cd69d5f0c96d8ce6bcfb39ba"
+    }
+  },
+  "revisions": {
+    "fd5af623-f03f-472c-99bd-7eea7a5c3d53": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798825226457,
+      "endedAt": 1798825226867,
+      "files": {
+        "assets/styles.css": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\6c\\6c7d8e89f8ed327b99ce5f2df8115f4cba9ecd71f85dded36479129ce889cb07"
+        },
+        "compositions/scene-1.html": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\0c\\0cc3a2844a576a131b5635881822ee64d0c5f6ba953d6089e7e9849f97c83a0a"
+        },
+        "compositions/scene-2.html": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\17\\17091045c532e501487837555fe74461a13dad7ddae0bb47872fdb91984b30d4"
+        },
+        "compositions/scene-3.html": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\77\\770b9ed88ba1f6ceae567f51880f0ce067bb003935da7b98d419227ad937750a"
+        },
+        "compositions/scene-4.html": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\a6\\a63d98525b34cce1778c90455592ae8773d4b5c865b524f770e16a3d2201ba6d"
+        },
+        "compositions/scene-5.html": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\32\\32f23e7419bb4214a022fe21fa94057cf0a794a18733b630af5284c997b45bb5"
+        },
+        "compositions/scene-6.html": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\85\\857e0db7116058e2af420befb09abbe68ce32fec89b45425ccc8b9bcd015d2a7"
+        },
+        "compositions/scene-7.html": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\fd\\fdd1e66bdf30b73377678da98f6b92f852090370eed68fc893361320cd06057e"
+        },
+        "compositions/scene-8.html": {
+          "before": null,
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\9c\\9c065a8b63ddd10db134ae8b71e776a39eeb5fef5309732c9cf5f1df52d46c67"
+        },
+        "index.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\26\\260514b7d13454b2a04a526b1f486f9960add49119353748e7d5a619995118b1",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\30\\306c2bcc2f8b2f9c80c321a3eebb848bb3e7f6202d87af966e2fff0631075f2e"
+        }
+      }
+    },
+    "d4fe9db9-ae63-46bc-a822-f9262c2ab9b7": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798825380393,
+      "endedAt": 1798825382316,
+      "files": {
+        "assets/styles.css": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\6c\\6c7d8e89f8ed327b99ce5f2df8115f4cba9ecd71f85dded36479129ce889cb07",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\1a\\1acff99229a7c0853cc89153f5a4e5b5ac23c0a040011961be0340c6a3ebb4c6"
+        },
+        "compositions/scene-1.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\0c\\0cc3a2844a576a131b5635881822ee64d0c5f6ba953d6089e7e9849f97c83a0a",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\d2\\d218c0cc530a402817f6c4fab42195e78e4e34b843b16b70c2e2040a18915452"
+        },
+        "compositions/scene-2.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\17\\17091045c532e501487837555fe74461a13dad7ddae0bb47872fdb91984b30d4",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\7b\\7b4a6567b2c04893cc03e6e1e0a83c10176180a729213feda0ee0c44b1a17137"
+        },
+        "compositions/scene-3.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\77\\770b9ed88ba1f6ceae567f51880f0ce067bb003935da7b98d419227ad937750a",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\f8\\f86033f2bf968b092e1e70fe49997ca6611576d965a0ab6380a8719270df931c"
+        },
+        "compositions/scene-4.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\a6\\a63d98525b34cce1778c90455592ae8773d4b5c865b524f770e16a3d2201ba6d",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\a8\\a8d1546636edbacc383b7dfaa648175ed1f1a73b535f5538e9c67459b99182c3"
+        },
+        "compositions/scene-5.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\32\\32f23e7419bb4214a022fe21fa94057cf0a794a18733b630af5284c997b45bb5",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\8a\\8aedacfcd9485b5e1d3aa6c6c7b79b0c1de3b15341dbfddf2c7b584afbdb9cc6"
+        },
+        "compositions/scene-6.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\85\\857e0db7116058e2af420befb09abbe68ce32fec89b45425ccc8b9bcd015d2a7",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\dc\\dcf35434f7867bf384735ca0d4b40b60d9ee5f4c21561bc9f3843f5a08651438"
+        },
+        "compositions/scene-7.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\fd\\fdd1e66bdf30b73377678da98f6b92f852090370eed68fc893361320cd06057e",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\90\\900e5707e002aa23801204784dce2a332b7d9627bf5c64aac18276e48f06652e"
+        },
+        "compositions/scene-8.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\9c\\9c065a8b63ddd10db134ae8b71e776a39eeb5fef5309732c9cf5f1df52d46c67",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\01\\0106ef81a70c0a4f1494e6b5a22a0906447fdccdf8d742d40ae1dd016ff001cd"
+        },
+        "index.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\30\\306c2bcc2f8b2f9c80c321a3eebb848bb3e7f6202d87af966e2fff0631075f2e",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\62\\623c6e8972e14c2b76ad2f3ce22816dfeb72a4211f8bb875b57e91bfdb82be16"
+        }
+      }
+    },
+    "0959b659-aba5-4a47-84ba-fcaba7021f5e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798825497056,
+      "endedAt": 1798825499330,
+      "files": {
+        "assets/styles.css": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\1a\\1acff99229a7c0853cc89153f5a4e5b5ac23c0a040011961be0340c6a3ebb4c6",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\58\\5881d18fb53002921f677aab15cc8e58aa9309ab0356ed6b9349da8620b99137"
+        },
+        "compositions/scene-1.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\d2\\d218c0cc530a402817f6c4fab42195e78e4e34b843b16b70c2e2040a18915452",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\78\\781b316cccb8e18ffda598c7b2f52b1b725687357370eb7b9bd2fe8bd17b8259"
+        },
+        "compositions/scene-2.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\7b\\7b4a6567b2c04893cc03e6e1e0a83c10176180a729213feda0ee0c44b1a17137",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\d1\\d1316ab40506b71b3aad55c697a2f0182b1ba174ba344df02bc08383306bbdca"
+        },
+        "compositions/scene-3.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\f8\\f86033f2bf968b092e1e70fe49997ca6611576d965a0ab6380a8719270df931c",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\72\\7200fe928e2b59586894de53474901884453e6996c9df389e7d9a20b5348e038"
+        },
+        "compositions/scene-4.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\a8\\a8d1546636edbacc383b7dfaa648175ed1f1a73b535f5538e9c67459b99182c3",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\f6\\f6d1a29b0f4324a372db37fd07ea6894f269563eaa8c265308d8399abddcc3a2"
+        },
+        "compositions/scene-5.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\8a\\8aedacfcd9485b5e1d3aa6c6c7b79b0c1de3b15341dbfddf2c7b584afbdb9cc6",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\9d\\9dac3856154bc6edc7e1c5ad5a3e4786527e5c6d003b8fd6b15cc3d2eacc8945"
+        },
+        "compositions/scene-6.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\dc\\dcf35434f7867bf384735ca0d4b40b60d9ee5f4c21561bc9f3843f5a08651438",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\27\\27c931729b836ed97e0e7ae9351864af1f5d16ce0f80a2288ad0110947613d66"
+        },
+        "compositions/scene-7.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\90\\900e5707e002aa23801204784dce2a332b7d9627bf5c64aac18276e48f06652e",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\dc\\dc4d9dae3ae845afacfaffb59fe8edfbdb3718c8534a0b095f40ead661eeb8e0"
+        },
+        "compositions/scene-8.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\01\\0106ef81a70c0a4f1494e6b5a22a0906447fdccdf8d742d40ae1dd016ff001cd",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\00\\00d27581a53de4c6eec2f27cd615a941ca599184cd69d5f0c96d8ce6bcfb39ba"
+        }
+      }
+    },
+    "4dce4a4f-6e3b-4a4c-bfd1-bf646220f6a6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798825634420,
+      "endedAt": 1798825634454,
+      "files": {
+        "compositions/scene-5.html": {
+          "before": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\9d\\9dac3856154bc6edc7e1c5ad5a3e4786527e5c6d003b8fd6b15cc3d2eacc8945",
+          "after": "C:\\Users\\LENOVO\\.cache\\hyperframes\\history\\c7cb9e22-ce9e-4b94-ac56-d51074483c67\\blobs\\bf\\bf1facde957e3370d3433713c69245ca1087af137f116e0e8c14df6efa81298f"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "4dce4a4f-6e3b-4a4c-bfd1-bf646220f6a6",
+      "id": "b8443845-579c-45c2-a92b-713ccab71d13"
+    },
+    "revisions": {
+      "fd5af623-f03f-472c-99bd-7eea7a5c3d53": [
+        {
+          "id": "2c87b90d-7d6b-4bcc-9fc6-496781b0e53d",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 16,
+              "atTransitions": true,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": false,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798825268277,
+          "contentHash": "58c38f3e74c87a3f7d5557f7db8b694f6d90a4b277e707da25ecf0be5eb84540",
+          "revision": "fd5af623-f03f-472c-99bd-7eea7a5c3d53",
+          "inputFingerprint": "0e0bc8cd25ea1e5cb00e26a2794de0e3c6eaf760c01683c8709713e8bb2d3bb5",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bf642b6a-fa83-4daa-b7cf-974e56b1fffd"
+        }
+      ],
+      "d4fe9db9-ae63-46bc-a822-f9262c2ab9b7": [
+        {
+          "id": "774e3323-db71-487c-8a1f-7e0e7c7e1456",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 16,
+              "atTransitions": true,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": false,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798825408692,
+          "contentHash": "a857d743c0e9cf5ba512ba4b2acf9ea770475a5ed62dbc9a5775fa44de61d16c",
+          "revision": "d4fe9db9-ae63-46bc-a822-f9262c2ab9b7",
+          "inputFingerprint": "ed2250311bc1725d1d8a563a561c8012276fa8ca55d929f36e745298b65731dc",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bf642b6a-fa83-4daa-b7cf-974e56b1fffd"
+        }
+      ],
+      "0959b659-aba5-4a47-84ba-fcaba7021f5e": [
+        {
+          "id": "0bedf553-1e1a-4af9-a850-203c2e19ddd6",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 16,
+              "atTransitions": true,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": false,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798825526781,
+          "contentHash": "a193461f2f54451ce460d4ca37eb0a01152bda48019ae250acdf37bebe5f7517",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "bf642b6a-fa83-4daa-b7cf-974e56b1fffd"
+        }
+      ],
+      "4dce4a4f-6e3b-4a4c-bfd1-bf646220f6a6": [
+        {
+          "id": "b8443845-579c-45c2-a92b-713ccab71d13",
+          "scope": "project",
+          "report": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\b8443845-579c-45c2-a92b-713ccab71d13.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 16,
+              "atTransitions": true,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": false,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798825663627,
+          "contentHash": "a193461f2f54451ce460d4ca37eb0a01152bda48019ae250acdf37bebe5f7517",
+          "revision": "4dce4a4f-6e3b-4a4c-bfd1-bf646220f6a6",
+          "inputFingerprint": "7709f8182dad81cd43528cd4e30007449b6e0a96ec343fc45ec8307eac1e71f0",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "2ca1b4ae-71d8-49ae-b1e8-b2adea9963f2",
+        "scope": "project",
+        "report": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\2ca1b4ae-71d8-49ae-b1e8-b2adea9963f2.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": true,
+          "options": {
+            "samples": 16,
+            "atTransitions": true,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": false,
+            "contrast": true,
+            "craft": true,
+            "faces": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1798825064281,
+        "contentHash": "90cef867203e33c00bdffca2f6f7e21f46089f7d9bb72f7af8b22960ea8f08d3",
+        "revision": null,
+        "inputFingerprint": "8c49b4619636412146be739059bee3ce6ac2d0389cf47c38bc907e5cd8b99c79",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+      "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-10"
+    },
+    "revisions": {
+      "0959b659-aba5-4a47-84ba-fcaba7021f5e": [
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-0",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-00-at-2.5s.png",
+          "time": 2.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554241,
+          "contentHash": "bbe1b3e9a7376df098002d058b65d4d7691b7cf400e36c3090c885cfc1e97d2e",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-1",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-01-at-9.5s.png",
+          "time": 9.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554241,
+          "contentHash": "dc706ca2eaadd7c6a6a29cc24bcffe9d38288b1a713c68314c9a181bec3cc670",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-2",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-02-at-15.5s.png",
+          "time": 15.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554242,
+          "contentHash": "697a8fda0d8c49f12ce526be7af7d085c7d8457f502295d5a98b27ec42f8ab68",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-3",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-03-at-21s.png",
+          "time": 21,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554244,
+          "contentHash": "9ff744bdeba3c439032ccbcf3fdd1cf993c40df37546ba1952e7a97bea301700",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-4",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-04-at-25s.png",
+          "time": 25,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554246,
+          "contentHash": "953bd23c9f20fa3890bfbdceb8633b7b047667e0c3046e6e51d6bf12623dbe5f",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-5",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-05-at-30s.png",
+          "time": 30,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554250,
+          "contentHash": "5c527dcf7b175ceaca836fd0b70924df133c731945f487c76b1258aa1eedd48b",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-6",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-06-at-38s.png",
+          "time": 38,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554253,
+          "contentHash": "c672accd17d579fb3b86861b376a9129d9c16c96ea5837aa1e1d2a214b9eb94f",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-7",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-07-at-44s.png",
+          "time": 44,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554257,
+          "contentHash": "b3161efdbd4bd6682034d2b1680f150aee7d04fabd1fd5708cfedeecb166c451",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-8",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-08-at-51.5s.png",
+          "time": 51.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554261,
+          "contentHash": "491ba6d353ee375d4b96717c1d8f62299781d5dc4cd96f14273bc1c76909fdd9",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-9",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-09-at-57.5s.png",
+          "time": 57.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554266,
+          "contentHash": "65640c07ef09c490ece086a117b8c5c9eebc7d4f337295b1af3c72c0cea7120d",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "da19a51d-af2c-4d74-8ba4-d005311a6f92-10",
+          "image": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\assets\\graphics\\frame-10-at-59.75s.png",
+          "time": 59.75,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1798825554272,
+          "contentHash": "f2a04ed3f6b832eeb57b7c83cd6678e3b22b84e1c4a227f0deba5e8dc1d42b32",
+          "revision": "0959b659-aba5-4a47-84ba-fcaba7021f5e",
+          "inputFingerprint": "a512689f7be3b61b21d9e4b74f3b8501fffa720be17bb60bce97045cd753ec9c",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "bf642b6a-fa83-4daa-b7cf-974e56b1fffd",
+      "completedAt": 1798825939683,
+      "output": "C:\\Users\\LENOVO\\Desktop\\UNO\\BRAG_EXECUTION\\brag-output\\brag.mp4",
+      "status": "completed",
+      "revision": "4dce4a4f-6e3b-4a4c-bfd1-bf646220f6a6"
+    },
+    "retainedRevisions": [
+      "4dce4a4f-6e3b-4a4c-bfd1-bf646220f6a6"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
